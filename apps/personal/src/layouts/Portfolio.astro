@@ -1,0 +1,76 @@
+---
+import PortfolioSection from '../components/PortfolioSection.astro';
+import { portfolio, sectionIds } from '../content/portfolio';
+import { locales, type Locale } from '../locales';
+import '../styles/site.css';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = portfolio[locale];
+const current = locales[locale];
+const absolute = (path: string) => new URL(path, Astro.site);
+---
+<!doctype html>
+<html lang={current.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{copy.title} | nictam.com</title>
+    <meta name="description" content={copy.description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={absolute(current.path)} />
+    {Object.values(locales).map(({ lang, path }) => (
+      <link rel="alternate" hreflang={lang} href={absolute(path)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={absolute('/')} />
+    {locale === 'en' && (
+      <script is:inline>
+        if (new URLSearchParams(location.search).get('lang') !== 'en') {
+          for (const preference of navigator.languages || [navigator.language]) {
+            const language = preference?.toLowerCase() || '';
+            if (/^en(?:-|$)/.test(language)) break;
+
+            const path = /^fr(?:-|$)/.test(language) ? '/fr/'
+              : /^zh(?:$|-(?:hant|hk|mo|tw)(?:-|$))/.test(language) ? '/zh-hk/' : null;
+            if (path) {
+              location.replace(path + location.search + location.hash);
+              break;
+            }
+          }
+        }
+      </script>
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">{copy.skip}</a>
+    <header class="toolbar">
+      <div class="shell toolbar-inner">
+        <a class="wordmark" href={current.path === '/' ? '/?lang=en' : current.path}>nictam.com</a>
+        <a class="project" href="https://stopsalong.nictam.com">Stops Along <span aria-hidden="true">↗</span></a>
+        <nav class="languages" aria-label={copy.language}>
+          {Object.entries(locales).map(([key, { lang, label, path }]) => (
+            <a href={key === 'en' ? '/?lang=en' : path} lang={lang} hreflang={lang}
+              aria-current={locale === key ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main class="shell" id="main" tabindex="-1">
+      <div class="intro">
+        <h1>{copy.title}</h1>
+        <p>{copy.introduction}</p>
+        {copy.cv && <a class="download" href={copy.cv.href} download>{copy.cv.label}</a>}
+      </div>
+      <div class="portfolio-grid">
+        <nav class="contents" aria-label={copy.contents}>
+          <ul>
+            {sectionIds.map((id) => <li><a href={`#${id}`}>{copy.sections[id].title}</a></li>)}
+          </ul>
+        </nav>
+        <div>
+          {sectionIds.map((id) => <PortfolioSection id={id} {...copy.sections[id]} />)}
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

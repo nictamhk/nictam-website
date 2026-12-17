@@ -1,0 +1,11 @@
+---
+import AppPage from '../../layouts/AppPage.astro';
+import { localeKeys } from '../../routes';
+
+export function getStaticPaths() {
+  return localeKeys.map((locale) => ({ params: { locale }, props: { locale } }));
+}
+
+const { locale } = Astro.props;
+---
+<AppPage locale={locale} page="home" />

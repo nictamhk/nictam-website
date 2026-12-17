@@ -1,0 +1,13 @@
+---
+import { content } from '../content/site';
+import { locales, localeKeys, pagePath, type Locale, type Page } from '../routes';
+
+interface Props { locale?: Locale; page: Page }
+const { locale, page } = Astro.props;
+---
+<nav class="languages" aria-label={content[locale ?? 'en'].language}>
+  {localeKeys.map((key) => (
+    <a href={pagePath(key, page)} lang={locales[key].lang} hreflang={locales[key].lang}
+      aria-current={locale === key ? 'page' : undefined}>{locales[key].label}</a>
+  ))}
+</nav>

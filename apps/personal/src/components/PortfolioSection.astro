@@ -1,0 +1,30 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  empty: string;
+  entries?: { title: string; detail?: string; href?: string }[];
+}
+
+const { id, title, empty, entries } = Astro.props;
+---
+<section id={id} aria-labelledby={`${id}-heading`}>
+  <h2 id={`${id}-heading`}>{title}</h2>
+  {entries?.length ? (
+    <ul>
+      {entries.map(({ title, detail, href }) => (
+        <li>
+          {href ? <a href={href}>{title}</a> : <strong>{title}</strong>}
+          {detail && <p>{detail}</p>}
+        </li>
+      ))}
+    </ul>
+  ) : <p>{empty}</p>}
+</section>
+
+<style>
+  section { border-top: 1px solid var(--line); padding-block: 1.5rem 1.75rem; }
+  h2 { font-size: 1.35rem; margin: 0 0 .5rem; }
+  p { margin: 0; color: var(--muted); }
+  ul { display: grid; gap: 1rem; margin: .75rem 0 0; padding-inline-start: 1.25rem; }
+</style>

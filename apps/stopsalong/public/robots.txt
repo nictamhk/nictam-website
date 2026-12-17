@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://stopsalong.nictam.com/sitemap-index.xml

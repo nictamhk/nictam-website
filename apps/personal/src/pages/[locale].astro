@@ -1,0 +1,14 @@
+---
+import Portfolio from '../layouts/Portfolio.astro';
+import { locales, type Locale } from '../locales';
+
+export function getStaticPaths() {
+  return Object.keys(locales).filter((locale) => locale !== 'en').map((locale) => ({
+    params: { locale },
+    props: { locale: locale as Locale },
+  }));
+}
+
+const { locale } = Astro.props;
+---
+<Portfolio locale={locale} />

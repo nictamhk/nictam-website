@@ -1,0 +1,10 @@
+{
+  "name": "nictam-websites",
+  "private": true,
+  "scripts": {
+    "dev:personal": "npm --prefix apps/personal run dev --",
+    "dev:stopsalong": "npm --prefix apps/stopsalong run dev --",
+    "build:personal": "npm --prefix apps/personal run build",
+    "build:stopsalong": "npm --prefix apps/stopsalong run build"
+  }
+}
