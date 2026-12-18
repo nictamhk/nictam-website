@@ -5,7 +5,7 @@ Two independently deployable Astro and TypeScript sites in one repository. Each 
 | Site | App directory | Production URL | Localized pages |
 | --- | --- | --- | --- |
 | Professional portfolio | `apps/personal` | https://nictam.com | `/` (English), `/fr/`, `/zh-hk/` |
-| Stops Along | `apps/stopsalong` | https://stopsalong.nictam.com | `/en/`, `/fr/`, `/zh-hk/`, with `privacy/` and `support/` under each locale |
+| Stops Along | `apps/stopsalong` | https://stopsalong.nictam.com | `/en/`, `/fr/`, `/zh-hant/`, with `privacy/` and `support/` under each locale |
 
 ## Local development
 
@@ -20,7 +20,7 @@ npm run dev:personal -- --port 4321
 npm run dev:stopsalong -- --port 4322
 ```
 
-Set `ASTRO_TELEMETRY_DISABLED=1` in each terminal where you run Astro to disable build-tool telemetry. The personal site homepage `/` is English. Stops Along's homepage `/` is also English, with its translated home pages at `/fr/` and `/zh-hk/`. Both sites offer language options in the top right. The personal site uses a dropdown of links. On Stops Along, the language switcher keeps the visitor on the same page. Direct visits to localized URLs keep the selected language.
+Set `ASTRO_TELEMETRY_DISABLED=1` in each terminal where you run Astro to disable build-tool telemetry. The personal site homepage `/` is English. Stops Along's homepage `/` is also English, with its translated home pages at `/fr/` and `/zh-hant/`. Both sites offer language options in the top right. The personal site uses a dropdown of links. On Stops Along, the language switcher keeps the visitor on the same page. Direct visits to localized URLs keep the selected language.
 
 ## Production builds
 
@@ -37,7 +37,8 @@ Each app generates its own `dist/` with static HTML, assets, a sitemap and `robo
 
 - Edit the personal introduction, experience, education and expertise in `apps/personal/src/content/portfolio.ts`. To enable the CV download, add the approved PDF under `apps/personal/public/cv/` and set `profile.cv.href` to its public path.
 - Edit the portfolio collection and featured navigation in `apps/personal/src/content/projects.ts`. Update The Canadian Atlas's `link.href` there when its custom domain is live.
-- Edit application names, page titles, descriptions and body copy for each locale in `apps/stopsalong/src/content/site.ts`. The localized privacy and support pages are placeholders awaiting approved content.
+- Edit localized product copy and set the App Store URL in `apps/stopsalong/src/content/site.ts`. The download button appears when an App Store product URL is configured. Add approved privacy policy copy before publishing a policy.
+- Add Stops Along screenshots to `apps/stopsalong/src/assets/screenshots/` as PNG, JPEG or WebP files using the base names `home`, `automatic`, `manual`, `driver`, `passenger`, `library`, `road-trip` and `journal`.
 
 ## Branch management
 

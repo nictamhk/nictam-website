@@ -2,16 +2,20 @@
 import { content } from '../content/site';
 import { locales, localeKeys, pagePath, type Locale, type Page } from '../routes';
 
-interface Props { locale?: Locale; page: Page }
+interface Props { locale: Locale; page: Page }
 const { locale, page } = Astro.props;
 ---
-<label class="language-menu">
-  <span class="visually-hidden">{content[locale ?? 'en'].language}</span>
-  <select aria-label={content[locale ?? 'en'].language}
-    onchange="location.href = this.value">
+<details class="language-menu">
+  <summary>
+    <span class="visually-hidden">{content[locale].language}</span>
+    <span lang={locales[locale].lang}>{locales[locale].label}</span>
+  </summary>
+  <ul>
     {localeKeys.map((key) => (
-      <option value={pagePath(key, page)} lang={locales[key].lang}
-        selected={locale === key}>{locales[key].label}</option>
+      <li>
+        <a href={pagePath(key, page)} lang={locales[key].lang} hreflang={locales[key].lang}
+          aria-current={locale === key ? 'page' : undefined}>{locales[key].label}</a>
+      </li>
     ))}
-  </select>
-</label>
+  </ul>
+</details>

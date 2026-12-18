@@ -1,7 +1,7 @@
 export const locales = {
   en: { lang: 'en', label: 'English' },
   fr: { lang: 'fr', label: 'Français' },
-  'zh-hk': { lang: 'zh-HK', label: '繁體中文' },
+  'zh-hant': { lang: 'zh-Hant', label: '繁體中文' },
 } as const;
 
 export type Locale = keyof typeof locales;

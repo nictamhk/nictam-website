@@ -1,0 +1,3 @@
+/zh-hk /zh-hant/ 301
+/zh-hk/ /zh-hant/ 301
+/zh-hk/* /zh-hant/:splat 301

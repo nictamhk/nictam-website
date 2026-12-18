@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import icon from '../assets/app-icon.webp';
+import carplay from '../assets/carplay.webp';
+import { screenshot } from '../content/screenshots';
+import { appStoreUrl, content, planners, views, tools } from '../content/site';
+import type { Locale } from '../routes';
+import FeatureCard from './FeatureCard.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = content[locale];
+const home = screenshot('home');
+const stops = ['Main at Portage', 'Portage at Donald', 'Memorial at Portage'];
+---
+<section class="hero" aria-labelledby="app-name">
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <Image src={icon} alt="" width={96} height={96} loading="eager" class="hero-icon" />
+      <h1 id="app-name">{copy.appName}</h1>
+      <p class="tagline">{copy.tagline}</p>
+      <p class="intro">{copy.description}</p>
+      <a class="button hero-button" href="#features">{copy.features} <span aria-hidden="true">↓</span></a>
+    </div>
+    {home ? (
+      <div class="hero-device">
+        <Image src={home} alt={copy.appName} width={Math.min(home.width, 750)} format="webp" priority />
+      </div>
+    ) : (
+      <figure class="route-stage">
+        <Image src={carplay} alt="" class="hero-mockup" width={1000} format="webp" priority />
+        <figcaption>{copy.phoneMockup}</figcaption>
+      </figure>
+    )}
+  </div>
+</section>
+
+<section class="shell section" id="features" aria-labelledby="planner-heading">
+  <h2 id="planner-heading">{copy.planner}</h2>
+  <div class="feature-grid feature-grid-pair">
+    {planners.map((feature) => <FeatureCard feature={feature} {...copy.items[feature]} />)}
+  </div>
+</section>
+
+<section class="announcement" aria-labelledby="announcement-heading">
+  <div class="shell announcement-grid">
+    <div>
+      <h2 id="announcement-heading">{copy.announcements.title}</h2>
+      <p>{copy.announcements.body}</p>
+      <div class="route-preview">
+        <p class="route-label">{copy.exampleRoute}</p>
+        <ol lang="en">
+          {stops.map((stop, index) => (
+            <li>
+              {index === 1 && <small lang={locale}>{copy.nextStop}</small>}
+              <span>{stop}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+    <figure>
+      <Image src={carplay} alt={copy.mockup} widths={[480, 750, 1100, 1500]}
+        sizes="(max-width: 760px) 92vw, 55vw" format="webp" />
+      <figcaption>{copy.mockup}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="shell section" aria-labelledby="views-heading">
+  <h2 id="views-heading">{copy.views}</h2>
+  <div class="feature-grid feature-grid-pair">
+    {views.map((feature) => <FeatureCard feature={feature} {...copy.items[feature]} />)}
+  </div>
+</section>
+
+<section class="tools-section" aria-labelledby="tools-heading">
+  <div class="shell section">
+    <h2 id="tools-heading">{copy.beyond}</h2>
+    <div class="feature-grid feature-grid-trio">
+      {tools.map((feature) => <FeatureCard feature={feature} {...copy.items[feature]} />)}
+    </div>
+  </div>
+</section>
+
+<section class="shell section" aria-labelledby="download-heading">
+  <div class="download-panel">
+    <Image src={icon} alt="" width={80} height={80} />
+    <div>
+      <h2 id="download-heading">{copy.appStore.title}</h2>
+      {appStoreUrl ? <a class="button" href={appStoreUrl}>{copy.appStore.action}</a> : <p>{copy.appStore.body}</p>}
+    </div>
+  </div>
+</section>

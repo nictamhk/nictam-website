@@ -1,53 +1,78 @@
 ---
+import { Image } from 'astro:assets';
+import icon from '../assets/app-icon.webp';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
-import { content } from '../content/site';
-import { locales, localeKeys, pages, pagePath, type Locale, type Page } from '../routes';
+import ProductHome from '../components/ProductHome.astro';
+import { content, supportEmail } from '../content/site';
+import { locales, localeKeys, pagePath, type Locale, type Page } from '../routes';
 import '../styles/site.css';
 
 interface Props { locale: Locale; page: Page }
 const { locale, page } = Astro.props;
 const copy = content[locale];
-const current = copy.pages[page];
+const home = page === 'home';
+const support = page === 'support';
+const heading = home ? copy.appName : copy[page].title;
+const description = home ? copy.description : copy[page].body;
+const title = home ? `${copy.appName} | ${copy.tagline}` : `${heading} | ${copy.appName}`;
 const absolute = (path: string) => new URL(path, Astro.site);
-const title = page === 'home' ? current.title : `${current.title} | ${copy.appName}`;
+const canonical = absolute(pagePath(locale, page));
 ---
 <!doctype html>
 <html lang={locales[locale].lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#063a67" />
     <title>{title}</title>
-    <meta name="description" content={current.description} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={absolute(pagePath(locale, page))} />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absolute(icon.src)} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="canonical" href={canonical} />
     {localeKeys.map((key) => (
       <link rel="alternate" hreflang={locales[key].lang} href={absolute(pagePath(key, page))} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={absolute(page === 'home' ? '/' : pagePath('en', page))} />
+    <link rel="alternate" hreflang="x-default" href={absolute(pagePath('en', page))} />
   </head>
   <body>
     <a class="skip" href="#main">{copy.skip}</a>
     <header class="site-header">
       <div class="shell toolbar">
         <a class="brand" href={pagePath(locale, 'home')}>
-          <img src="/favicon.svg" width="32" height="32" alt="" />
+          <Image src={icon} width={37} height={37} alt="" loading="eager" />
           {copy.appName}
         </a>
-        <nav aria-label={copy.navigation}>
-          {pages.map((key) => (
-            <a href={pagePath(locale, key)} aria-current={page === key ? 'page' : undefined}>
-              {copy.pages[key].label}
-            </a>
-          ))}
+        <nav class="toolbar-nav" aria-label={copy.navigation}>
+          <a href={`${pagePath(locale, 'home')}#features`}>{copy.features}</a>
+          <a href={pagePath(locale, 'support')} aria-current={support ? 'page' : undefined}>{copy.support.title}</a>
         </nav>
         <LanguageSwitcher locale={locale} page={page} />
       </div>
     </header>
-    <main class="shell" id="main" tabindex="-1">
-      <article class:list={['page', { landing: page === 'home' }]}>
-        <h1>{current.title}</h1>
-        <p>{current.body}</p>
-      </article>
+    <main id="main" tabindex="-1">
+      {home ? <ProductHome locale={locale} /> : (
+        <article class="shell information">
+          <h1>{heading}</h1>
+          <p>{description}</p>
+          {support && <a class="button" href={`mailto:${supportEmail}`}>{supportEmail}</a>}
+        </article>
+      )}
     </main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand" href={pagePath(locale, 'home')}>
+          <Image src={icon} alt="" width={32} height={32} />{copy.appName}
+        </a>
+        <div class="footer-links">
+          <a href={pagePath(locale, 'support')}>{copy.support.title}</a>
+          <a href={pagePath(locale, 'privacy')}>{copy.privacy.title}</a>
+          <a href="https://nictam.com">nictam.com</a>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

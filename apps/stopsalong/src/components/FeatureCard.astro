@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import { screenshot } from '../content/screenshots';
+
+interface Props { feature: string; title: string; body: string }
+const { feature, title, body } = Astro.props;
+const photo = screenshot(feature);
+---
+<article class="feature-card">
+  <div class="feature-copy">
+    <h3>{title}</h3>
+    <p>{body}</p>
+  </div>
+  {photo && (
+    <div class="shot-stage">
+      <Image src={photo} alt={title} width={Math.min(photo.width, 750)} format="webp" />
+    </div>
+  )}
+</article>
