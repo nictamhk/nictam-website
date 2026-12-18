@@ -1,6 +1,6 @@
 # nictam.com websites
 
-Two independently deployable Astro and TypeScript sites in one repository. Each app has its own npm manifest, lockfile, Astro configuration and static `dist/` output.
+Two independently deployable Astro and TypeScript sites in one repository. Each app has its own npm manifest, lockfile, Astro configuration and Wrangler configuration. Cloudflare Workers Static Assets serves each app's static `dist/` output.
 
 | Site | App directory | Production URL | Localized pages |
 | --- | --- | --- | --- |
@@ -42,21 +42,40 @@ Each app generates its own `dist/` with static HTML, assets, a sitemap and `robo
 
 Use `develop` for this setup and integration work. Switch to it with `git switch develop`. Cloudflare can build branch previews from `develop` once the branch is on GitHub. Keep the production branch on `main` and promote changes only through the repository's release process.
 
-## Cloudflare Pages deployment
+## Cloudflare Workers Static Assets
 
-Create two Pages projects using **Workers & Pages → Create → Pages → Connect to Git** and select the same GitHub repository for both. Configure the projects separately. Set the production branch to `main` when that branch is available for release, and enable preview deployments for `develop`.
+Each app's `wrangler.jsonc` serves `./dist` with trailing-slash URLs for directory indexes and the generated `404.html` for missing paths. Astro builds both sites in static mode.
 
-| Cloudflare setting | Personal project | Stops Along project |
+### Test the Workers locally
+
+After building both apps, run these commands in separate terminals. The local servers use the same static asset routing as Cloudflare Workers.
+
+```sh
+(cd apps/personal && npx wrangler dev --local --port 8787)
+(cd apps/stopsalong && npx wrangler dev --local --port 8788)
+```
+
+### Configure Workers Builds for GitHub
+
+Use `develop` for preview testing and keep `main` as the production branch. For Workers already connected to GitHub, enable **Preview Builds** under **Settings → Build → Branch control**. A push to `develop` runs the preview command. Use the preview URL reported by Workers Builds.
+
+When setting up the release integration, create or select two Workers under **Workers & Pages** and connect both to the same GitHub repository through **Settings → Build**. Configure each Worker separately using the settings below. Set up production deployment and attach custom domains during an approved release.
+
+| Cloudflare setting | Personal Worker | Stops Along Worker |
 | --- | --- | --- |
+| Worker name | `nictam` | `nictam-stopsalong` |
 | Root directory | `apps/personal` | `apps/stopsalong` |
-| Framework preset | Astro | Astro |
 | Build command | `npm run build` | `npm run build` |
-| Build output directory | `dist` | `dist` |
+| Asset directory (in Wrangler) | `./dist` | `./dist` |
+| Preview command | `npx wrangler preview` | `npx wrangler preview` |
+| Deploy command (production release) | `npx wrangler deploy` | `npx wrangler deploy` |
+| Production branch | `main` | `main` |
 | `NODE_VERSION` | `24.22.3` | `24.22.3` |
 | `ASTRO_TELEMETRY_DISABLED` | `1` | `1` |
+| `WRANGLER_SEND_METRICS` | `false` | `false` |
 | Custom domain | `nictam.com` | `stopsalong.nictam.com` |
 
-Set the environment variables for both Production and Preview. The build command and output path are relative to the configured app root. Optionally set a **Build watch paths** include of `apps/personal/*` for the personal project and `apps/stopsalong/*` for the Stops Along project. Add the domains under each project's **Custom domains** tab at release and follow Cloudflare's DNS instructions. The Astro configurations use these production domains for canonical and sitemap URLs, including in preview builds.
+Workers Builds runs the commands from each app's root and uses the app's lockfile. Optionally scope each Worker to changes under its own app directory with **Build watch paths**. At release, add each custom domain under the corresponding Worker's **Settings → Domains & Routes**. Astro uses the production domains for canonical and sitemap URLs in every build.
 
 ## Other planned subdomains
 
