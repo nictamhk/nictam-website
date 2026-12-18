@@ -1,5 +1,5 @@
 ---
-import { labels, profile } from '../content/portfolio';
+import { labels } from '../content/portfolio';
 import { projects } from '../content/projects';
 import { locales, type Locale } from '../locales';
 
@@ -9,7 +9,7 @@ const links = ['about', 'experience', 'projects', 'research', 'contact'] as cons
 ---
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="wordmark" href={locales[locale].path}>{profile.name}</a>
+    <a class="wordmark" href={locales[locale].path}>nictam<span>.</span></a>
     <nav class="primary-nav" aria-label={labels.navigation[locale]}>
       {links.map((id) => <a href={`#${id}`}>{labels[id][locale]}</a>)}
     </nav>

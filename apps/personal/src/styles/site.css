@@ -41,7 +41,8 @@ section[id], footer[id], .project-card { scroll-margin-top: 1.5rem; }
 
 .site-header { border-bottom: 1px solid var(--line); }
 .header-inner { align-items: center; display: grid; gap: .25rem 1.5rem; grid-template-columns: 1fr auto auto; min-height: 4.35rem; }
-.wordmark { color: var(--ink); font-size: 1.08rem; font-weight: 750; letter-spacing: -.025em; text-decoration: none; }
+.wordmark { color: var(--ink); font-size: clamp(1.65rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.065em; line-height: 1.1; text-decoration: none; }
+.wordmark span { color: var(--accent); }
 .primary-nav { display: flex; flex-wrap: wrap; gap: .1rem 1.35rem; }
 .primary-nav a { color: var(--ink); font-size: .9rem; font-weight: 600; padding-block: .5rem; text-decoration-color: transparent; }
 .primary-nav a:hover { text-decoration-color: currentColor; }
