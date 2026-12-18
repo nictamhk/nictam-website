@@ -20,7 +20,7 @@ npm run dev:personal -- --port 4321
 npm run dev:stopsalong -- --port 4322
 ```
 
-Set `ASTRO_TELEMETRY_DISABLED=1` in each terminal where you run Astro to disable build-tool telemetry. Use the language navigation or visit a localized URL directly. Both roots check the browser's language preferences in order. The portfolio serves English at `/` by default and uses `/?lang=en` when the visitor explicitly selects English. Stops Along defaults to `/en/` and offers links to all three languages when JavaScript is disabled. Direct localized URLs are stable regardless of browser preferences.
+Set `ASTRO_TELEMETRY_DISABLED=1` in each terminal where you run Astro to disable build-tool telemetry. The personal site homepage `/` is English. Stops Along's homepage `/` is also English, with its translated home pages at `/fr/` and `/zh-hk/`. Both sites show a compact, accessible language dropdown in the top right. On Stops Along, it keeps the visitor on the same page when switching languages. The dropdown uses native form controls and works without JavaScript. Direct visits to localized URLs keep the selected language.
 
 ## Production builds
 

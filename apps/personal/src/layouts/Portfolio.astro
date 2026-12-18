@@ -23,36 +23,21 @@ const absolute = (path: string) => new URL(path, Astro.site);
       <link rel="alternate" hreflang={lang} href={absolute(path)} />
     ))}
     <link rel="alternate" hreflang="x-default" href={absolute('/')} />
-    {locale === 'en' && (
-      <script is:inline>
-        if (new URLSearchParams(location.search).get('lang') !== 'en') {
-          for (const preference of navigator.languages || [navigator.language]) {
-            const language = preference?.toLowerCase() || '';
-            if (/^en(?:-|$)/.test(language)) break;
-
-            const path = /^fr(?:-|$)/.test(language) ? '/fr/'
-              : /^zh(?:$|-(?:hant|hk|mo|tw)(?:-|$))/.test(language) ? '/zh-hk/' : null;
-            if (path) {
-              location.replace(path + location.search + location.hash);
-              break;
-            }
-          }
-        }
-      </script>
-    )}
   </head>
   <body>
     <a class="skip" href="#main">{copy.skip}</a>
     <header class="toolbar">
       <div class="shell toolbar-inner">
-        <a class="wordmark" href={current.path === '/' ? '/?lang=en' : current.path}>nictam.com</a>
+        <a class="wordmark" href={current.path}>nictam.com</a>
         <a class="project" href="https://stopsalong.nictam.com">Stops Along <span aria-hidden="true">↗</span></a>
-        <nav class="languages" aria-label={copy.language}>
-          {Object.entries(locales).map(([key, { lang, label, path }]) => (
-            <a href={key === 'en' ? '/?lang=en' : path} lang={lang} hreflang={lang}
-              aria-current={locale === key ? 'page' : undefined}>{label}</a>
-          ))}
-        </nav>
+        <label class="language-menu">
+          <span class="visually-hidden">{copy.language}</span>
+          <select aria-label={copy.language} onchange="location.href = this.value">
+            {Object.entries(locales).map(([key, { lang, label, path }]) => (
+              <option value={path} lang={lang} selected={locale === key}>{label}</option>
+            ))}
+          </select>
+        </label>
       </div>
     </header>
     <main class="shell" id="main" tabindex="-1">

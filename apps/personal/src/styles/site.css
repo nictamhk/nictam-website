@@ -16,11 +16,13 @@ a:hover { text-decoration-thickness: .16em; }
 .skip { position: absolute; z-index: 1; inset-inline-start: 1rem; top: 1rem; padding: .5rem; background: white; }
 .skip:not(:focus) { transform: translateY(-250%); }
 .toolbar { border-bottom: 1px solid var(--line); }
-.toolbar-inner, .languages { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.1rem; }
+.toolbar-inner { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.1rem; }
 .toolbar-inner { padding-block: .8rem; }
 .wordmark { color: var(--ink); font-weight: 750; margin-inline-end: auto; text-decoration: none; }
-.languages a, .project { padding-block: .35rem; }
-.languages [aria-current] { font-weight: 750; }
+.project { padding-block: .35rem; }
+.language-menu { margin-inline-start: .2rem; }
+.language-menu select { max-width: 8.5rem; padding: .4rem 1.6rem .4rem .55rem; border: 1px solid var(--line); border-radius: .4rem; color: var(--muted); background: transparent; font: inherit; font-size: .88rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .intro { padding-block: clamp(3.5rem, 11vw, 8rem) clamp(2.75rem, 8vw, 5.5rem); }
 .intro h1, .error h1 {
   margin: 0;

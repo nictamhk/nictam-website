@@ -19,22 +19,6 @@ const absolute = (path: string) => new URL(path, Astro.site);
       <link rel="alternate" hreflang={locales[locale].lang} href={absolute(pagePath(locale, 'home'))} />
     ))}
     <link rel="alternate" hreflang="x-default" href={absolute('/')} />
-    <script is:inline>
-      let path = '/en/';
-      for (const preference of navigator.languages || [navigator.language]) {
-        const language = preference?.toLowerCase() || '';
-        if (/^en(?:-|$)/.test(language)) break;
-        if (/^fr(?:-|$)/.test(language)) {
-          path = '/fr/';
-          break;
-        }
-        if (/^zh(?:$|-(?:hant|hk|mo|tw)(?:-|$))/.test(language)) {
-          path = '/zh-hk/';
-          break;
-        }
-      }
-      location.replace(path + location.search + location.hash);
-    </script>
   </head>
   <body>
     <main class="shell">

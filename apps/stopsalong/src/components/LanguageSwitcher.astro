@@ -5,9 +5,13 @@ import { locales, localeKeys, pagePath, type Locale, type Page } from '../routes
 interface Props { locale?: Locale; page: Page }
 const { locale, page } = Astro.props;
 ---
-<nav class="languages" aria-label={content[locale ?? 'en'].language}>
-  {localeKeys.map((key) => (
-    <a href={pagePath(key, page)} lang={locales[key].lang} hreflang={locales[key].lang}
-      aria-current={locale === key ? 'page' : undefined}>{locales[key].label}</a>
-  ))}
-</nav>
+<label class="language-menu">
+  <span class="visually-hidden">{content[locale ?? 'en'].language}</span>
+  <select aria-label={content[locale ?? 'en'].language}
+    onchange="location.href = this.value">
+    {localeKeys.map((key) => (
+      <option value={pagePath(key, page)} lang={locales[key].lang}
+        selected={locale === key}>{locales[key].label}</option>
+    ))}
+  </select>
+</label>
