@@ -109,11 +109,15 @@ img { display: block; max-width: 100%; height: auto; }
 .hero-button:focus-visible { outline-color: white; }
 .hero-button span { margin-inline-start: .3rem; }
 .route-stage {
+  --phone-width: 14.5rem;
+  --phone-tilt: -8deg;
+  --phone-yaw: -11deg;
+  --screen-color: #215396;
   isolation: isolate;
   position: relative;
   display: grid;
   place-items: center;
-  padding: clamp(1rem, 2.5vw, 1.75rem);
+  padding: clamp(1.75rem, 3.5vw, 2.4rem) clamp(1.2rem, 6vw, 3rem);
   overflow: hidden;
   border: 1px solid #a8c9cf55;
   border-radius: 1.5rem;
@@ -138,12 +142,6 @@ img { display: block; max-width: 100%; height: auto; }
   inset: auto -49% -29% auto;
   background: #66b39b5e;
   transform: rotate(-14deg);
-}
-.hero-screen {
-  width: min(100%, clamp(12rem, 25vw, 15rem));
-  border: 1px solid #dbedf38c;
-  border-radius: 1.15rem;
-  box-shadow: 0 12px 35px #152e52a0;
 }
 .route-preview {
   width: min(100%, 21rem);
@@ -183,8 +181,15 @@ img { display: block; max-width: 100%; height: auto; }
 .feature-copy { padding: clamp(1.2rem, 3vw, 2rem); }
 .feature-card h3 { font-size: clamp(1.2rem, 2.25vw, 1.65rem); }
 .feature-card p, .download-panel p, .announcement p, .information p { margin-block-start: .65rem; color: var(--muted); }
-.shot-stage { flex: 1; padding: 1rem; background: var(--light); }
-.shot-stage img { width: min(100%, 17rem); margin-inline: auto; border-radius: .8rem; border: 1px solid var(--line); }
+.shot-stage {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 1.8rem clamp(1.4rem, 4vw, 2.2rem) 2.2rem;
+  background: var(--light);
+}
+.feature-card:nth-child(even) .shot-stage { --phone-tilt: 5deg; --phone-yaw: 7deg; }
+.feature-grid-trio .feature-card:last-child .shot-stage { --phone-tilt: -4deg; }
 .announcement { background: linear-gradient(125deg, var(--night), var(--sky)); color: #fff; }
 .announcement-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 1.8rem 3rem; align-items: center; padding-block: clamp(2.5rem, 7vw, 5rem); }
 .announcement p { max-width: 36ch; color: #d7eaf5; }
@@ -204,7 +209,12 @@ img { display: block; max-width: 100%; height: auto; }
   .hero-grid, .announcement-grid, .feature-grid-trio { grid-template-columns: minmax(0, 1fr); }
   .announcement-grid { align-items: start; }
   .hero h1 { font-size: clamp(2.6rem, 8.4vw, 4.4rem); }
-  .route-stage { max-width: 30rem; }
+  .route-stage {
+    --phone-width: 13rem;
+    --phone-tilt: -5deg;
+    --phone-yaw: -7deg;
+    max-width: 30rem;
+  }
 }
 @media (max-width: 36rem) {
   :root { --nav-height: 6rem; }

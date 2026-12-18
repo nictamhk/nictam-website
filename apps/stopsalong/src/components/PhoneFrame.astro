@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  cropTop: number;
+  priority?: boolean;
+}
+
+const { image, alt, cropTop, priority = false } = Astro.props;
+const width = Math.min(600, image.width);
+const height = Math.round((image.height - cropTop) * width / image.width);
+---
+<div class="phone-frame">
+  <div class="phone-screen">
+    <Image src={image} alt={alt} width={width} height={height} fit="cover" position="bottom"
+      widths={[Math.round(width / 2), width]} sizes="(max-width: 360px) 74vw, 270px"
+      format="webp" priority={priority} />
+  </div>
+</div>
+
+<style>
+  .phone-frame {
+    position: relative;
+    width: min(100%, var(--phone-width, 15rem));
+    padding: .28rem;
+    border: 1px solid #708295;
+    border-radius: 1.45rem;
+    background: linear-gradient(145deg, #354653, #101a24 40%, #283947);
+    box-shadow: 0 .65rem 1.15rem #10284033, .16rem .2rem 0 #0e1926;
+    transform: perspective(1100px) rotateY(var(--phone-yaw, -7deg)) rotate(var(--phone-tilt, -5deg));
+  }
+
+  .phone-frame::before,
+  .phone-frame::after {
+    content: '';
+    position: absolute;
+    width: .13rem;
+    border-radius: .15rem;
+    background: #344756;
+  }
+
+  .phone-frame::before {
+    inset: 15% auto auto -.17rem;
+    height: 8%;
+  }
+
+  .phone-frame::after {
+    inset: 19% -.17rem auto auto;
+    height: 6%;
+  }
+
+  .phone-screen {
+    overflow: hidden;
+    padding-block-start: .42rem;
+    border: 1px solid #0c1118;
+    border-radius: 1.16rem;
+    background: var(--screen-color, #f2f1f6);
+  }
+
+  .phone-screen img { width: 100%; }
+</style>

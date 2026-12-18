@@ -2,11 +2,11 @@
 import { Image } from 'astro:assets';
 import icon from '../assets/app-icon.webp';
 import carplay from '../assets/carplay.webp';
-import onboarding from '../assets/screenshots/brand-onboarding.webp';
-import { screenshot } from '../content/screenshots';
+import { onboardingScreen, screenshot } from '../content/screenshots';
 import { appStoreUrl, content, planners, views, tools } from '../content/site';
 import type { Locale } from '../routes';
 import FeatureCard from './FeatureCard.astro';
+import PhoneFrame from './PhoneFrame.astro';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -24,8 +24,7 @@ const stops = ['Main at Portage', 'Portage at Donald', 'Memorial at Portage'];
       <a class="button hero-button" href="#features">{copy.features} <span aria-hidden="true">↓</span></a>
     </div>
     <figure class="route-stage">
-      <Image src={home ?? onboarding} alt={home ? copy.appName : copy.onboardingPreview}
-        class="hero-screen" width={560} format="webp" priority />
+      <PhoneFrame {...(home ?? onboardingScreen)} alt={home ? copy.appName : copy.onboardingPreview} priority />
     </figure>
   </div>
 </section>
