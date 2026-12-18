@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import icon from '../assets/app-icon.webp';
 import carplay from '../assets/carplay.webp';
+import onboarding from '../assets/screenshots/brand-onboarding.webp';
 import { screenshot } from '../content/screenshots';
 import { appStoreUrl, content, planners, views, tools } from '../content/site';
 import type { Locale } from '../routes';
@@ -22,22 +23,16 @@ const stops = ['Main at Portage', 'Portage at Donald', 'Memorial at Portage'];
       <p class="intro">{copy.description}</p>
       <a class="button hero-button" href="#features">{copy.features} <span aria-hidden="true">↓</span></a>
     </div>
-    {home ? (
-      <div class="hero-device">
-        <Image src={home} alt={copy.appName} width={Math.min(home.width, 750)} format="webp" priority />
-      </div>
-    ) : (
-      <figure class="route-stage">
-        <Image src={carplay} alt="" class="hero-mockup" width={1000} format="webp" priority />
-        <figcaption>{copy.phoneMockup}</figcaption>
-      </figure>
-    )}
+    <figure class="route-stage">
+      <Image src={home ?? onboarding} alt={home ? copy.appName : copy.onboardingPreview}
+        class="hero-screen" width={560} format="webp" priority />
+    </figure>
   </div>
 </section>
 
 <section class="shell section" id="features" aria-labelledby="planner-heading">
   <h2 id="planner-heading">{copy.planner}</h2>
-  <div class="feature-grid feature-grid-pair">
+  <div class="feature-grid feature-grid-trio">
     {planners.map((feature) => <FeatureCard feature={feature} {...copy.items[feature]} />)}
   </div>
 </section>
@@ -77,7 +72,7 @@ const stops = ['Main at Portage', 'Portage at Donald', 'Memorial at Portage'];
 <section class="tools-section" aria-labelledby="tools-heading">
   <div class="shell section">
     <h2 id="tools-heading">{copy.beyond}</h2>
-    <div class="feature-grid feature-grid-trio">
+    <div class="feature-grid feature-grid-pair">
       {tools.map((feature) => <FeatureCard feature={feature} {...copy.items[feature]} />)}
     </div>
   </div>

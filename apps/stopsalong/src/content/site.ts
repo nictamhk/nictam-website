@@ -10,9 +10,9 @@ function verifiedAppStoreUrl(value: string) {
     : undefined;
 }
 
-export const planners = ['automatic', 'manual'] as const;
+export const planners = ['automatic', 'manual', 'road-trip'] as const;
 export const views = ['driver', 'passenger'] as const;
-export const tools = ['library', 'road-trip', 'journal'] as const;
+export const tools = ['library', 'journal'] as const;
 type Feature = (typeof planners)[number] | (typeof views)[number] | (typeof tools)[number];
 
 type FeatureCopy = {
@@ -35,7 +35,7 @@ type LocaleCopy = {
   beyond: string;
   announcements: FeatureCopy;
   mockup: string;
-  phoneMockup: string;
+  onboardingPreview: string;
   exampleRoute: string;
   nextStop: string;
   appStore: FeatureCopy & { action: string };
@@ -67,7 +67,7 @@ export const content: Record<Locale, LocaleCopy> = {
       body: 'Give each stop a name that makes sense for your trip. Hear automatic announcements as you approach stops, from familiar intersections to landmarks along the way.',
     },
     mockup: 'CarPlay and iPhone interface mockup',
-    phoneMockup: 'iPhone interface mockup',
+    onboardingPreview: 'French welcome screen with the Stops Along icon against blue skies and green hills',
     exampleRoute: 'Example route',
     nextStop: 'Next stop',
     appStore: {
@@ -109,7 +109,7 @@ export const content: Record<Locale, LocaleCopy> = {
       body: 'Nommez vos arrêts selon votre trajet. À l’approche d’une intersection familière ou d’un lieu d’intérêt, une annonce se déclenche automatiquement.',
     },
     mockup: 'Maquette des interfaces CarPlay et iPhone',
-    phoneMockup: 'Maquette de l’interface iPhone',
+    onboardingPreview: 'Écran d’accueil en français avec l’icône d’Arrêts en chemin sur fond de ciel bleu et de collines vertes',
     exampleRoute: 'Exemple d’itinéraire',
     nextStop: 'Prochain arrêt',
     appStore: {
@@ -151,7 +151,7 @@ export const content: Record<Locale, LocaleCopy> = {
       body: '為沿途每個停靠站命名。接近熟悉的路口或沿途景點時，應用程式會自動播放到站廣播。',
     },
     mockup: 'CarPlay 與 iPhone 介面示意圖',
-    phoneMockup: 'iPhone 介面示意圖',
+    onboardingPreview: '法文歡迎畫面，藍天與綠丘襯托站站行圖示',
     exampleRoute: '示例路線',
     nextStop: '下一站',
     appStore: {

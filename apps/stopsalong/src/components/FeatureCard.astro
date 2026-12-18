@@ -13,7 +13,7 @@ const photo = screenshot(feature);
   </div>
   {photo && (
     <div class="shot-stage">
-      <Image src={photo} alt={title} width={Math.min(photo.width, 750)} format="webp" />
+      <Image src={photo} alt={title} widths={[300, 600]} sizes="(max-width: 360px) 78vw, 272px" format="webp" />
     </div>
   )}
 </article>
