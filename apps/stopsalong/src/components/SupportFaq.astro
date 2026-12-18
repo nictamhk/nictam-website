@@ -1,0 +1,53 @@
+---
+import { faqGroups, faqTitle } from '../content/faq';
+import type { Locale } from '../routes';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<section class="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">{faqTitle[locale]}</h2>
+
+  {faqGroups.map(({ heading, questions }) => (
+    <section class="faq-group">
+      <h3>{heading[locale]}</h3>
+      {questions.map(({ question, answer, items }) => (
+        <details>
+          <summary>{question[locale]}</summary>
+          <div class="answer">
+            <p>{answer[locale]}</p>
+            {items && (
+              <ul>
+                {items.map(({ label, description }) => (
+                  <li><strong>{label[locale]}.</strong> {description[locale]}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </details>
+      ))}
+    </section>
+  ))}
+</section>
+
+<style>
+  .faq { max-width: 49rem; margin-block-start: clamp(2.25rem, 6vw, 4.5rem); }
+  h2 { font-size: clamp(1.85rem, 4vw, 2.7rem); }
+  .faq-group { margin-block-start: 1.8rem; }
+  h3 { margin-block-end: .6rem; font-size: clamp(1.3rem, 3vw, 1.55rem); }
+  details { border-block-start: 1px solid var(--line); }
+  details:last-child { border-block-end: 1px solid var(--line); }
+  summary {
+    display: list-item;
+    padding: .7rem .6rem;
+    padding-inline-start: .9rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  summary::marker { color: var(--blue); }
+  summary:hover, details[open] > summary { background: var(--light); }
+  .answer { padding: .65rem .9rem .8rem; color: var(--muted); }
+  .answer p { margin: 0; }
+  .answer ul { margin-block: .55rem 0; padding-inline-start: 1.25rem; }
+  .answer li + li { margin-block-start: .3rem; }
+</style>

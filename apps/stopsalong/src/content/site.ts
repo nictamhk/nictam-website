@@ -54,7 +54,7 @@ export const content: Record<Locale, LocaleCopy> = {
     language: 'Language',
     features: 'Explore features',
     support: {
-      title: 'Support',
+      title: 'FAQs & Support',
       body: 'Have a question or need help with Stops Along? Send us an email.',
     },
     privacy: {
@@ -98,7 +98,7 @@ export const content: Record<Locale, LocaleCopy> = {
     language: 'Langue',
     features: 'Découvrir les fonctionnalités',
     support: {
-      title: 'Assistance',
+      title: 'FAQ et assistance',
       body: 'Une question sur Arrêts en chemin ou besoin d’aide ? Écrivez-nous par courriel.',
     },
     privacy: {
@@ -142,7 +142,7 @@ export const content: Record<Locale, LocaleCopy> = {
     language: '語言',
     features: '探索功能',
     support: {
-      title: '支援',
+      title: '常見問題與支援',
       body: '對站站行有疑問，或需要協助？歡迎透過電郵聯絡我們。',
     },
     privacy: {
