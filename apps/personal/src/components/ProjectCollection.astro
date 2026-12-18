@@ -1,0 +1,83 @@
+---
+import { labels } from '../content/portfolio';
+import { categories, projects } from '../content/projects';
+import type { Locale } from '../locales';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<section class="section" id="projects" aria-labelledby="portfolio-heading" data-projects>
+  <h2 id="portfolio-heading">{labels.portfolio[locale]}</h2>
+  <fieldset class="filters" data-filters hidden>
+    <legend class="visually-hidden">{labels.filter[locale]}</legend>
+    <button type="button" data-category="all" aria-pressed="true">{labels.all[locale]}</button>
+    {Object.entries(categories).map(([key, label]) => (
+      <button type="button" data-category={key} aria-pressed="false">{label[locale]}</button>
+    ))}
+  </fieldset>
+  <p class="visually-hidden" data-result data-label={labels.results[locale]} role="status"></p>
+  <ul class="project-grid">
+    {projects.map(({ id, title, categories: tags, description, status, date, dateLabel, technologies, link }) => (
+      <li class="project-card" id={id} data-categories={tags.join(' ')}>
+        <p class="project-category">{tags.map((tag) => categories[tag][locale]).join(' / ')}</p>
+        <h3>{title[locale]}</h3>
+        {(status || date) && (
+          <p class="project-meta">
+            {status && <span>{status[locale]}</span>}
+            {date && <time datetime={date}>{dateLabel?.[locale] ?? date}</time>}
+          </p>
+        )}
+        <p>{description[locale]}</p>
+        {technologies && <ul class="tools">{technologies.map((tool) => <li>{tool}</li>)}</ul>}
+        {link && <a class="text-link" href={link.href}>{link.label[locale]}<span class="external-icon" aria-hidden="true"></span></a>}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  const collection = document.querySelector('[data-projects]');
+  const filters = collection?.querySelector<HTMLFieldSetElement>('[data-filters]');
+  const total = collection?.querySelector<HTMLElement>('[data-result]');
+  const cards = collection?.querySelectorAll<HTMLElement>('[data-categories]');
+
+  if (filters && total && cards) {
+    filters.hidden = false;
+    const buttons = filters.querySelectorAll('button');
+
+    const applyFilter = (category: string) => {
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const matches = category === 'all' || card.dataset.categories?.split(' ').includes(category);
+        card.hidden = !matches;
+        if (matches) visible += 1;
+      });
+
+      buttons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.category === category));
+      });
+
+      total.textContent = `${total.dataset.label} ${visible}`;
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => applyFilter(button.dataset.category ?? 'all'));
+    });
+
+    document.querySelectorAll<HTMLAnchorElement>('[data-project-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const target = document.getElementById(link.dataset.projectLink ?? '');
+        if (target?.hidden) applyFilter('all');
+      });
+    });
+
+    window.addEventListener('hashchange', () => {
+      const linkedCard = Array.from(cards).find((card) => `#${card.id}` === location.hash);
+      if (linkedCard?.hidden) {
+        applyFilter('all');
+        linkedCard.scrollIntoView();
+      }
+    });
+  }
+</script>

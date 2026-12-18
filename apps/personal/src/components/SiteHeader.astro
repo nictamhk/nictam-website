@@ -1,0 +1,39 @@
+---
+import { labels, profile } from '../content/portfolio';
+import { projects } from '../content/projects';
+import { locales, type Locale } from '../locales';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const links = ['about', 'experience', 'projects', 'research', 'contact'] as const;
+---
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="wordmark" href={locales[locale].path}>{profile.name}</a>
+    <nav class="primary-nav" aria-label={labels.navigation[locale]}>
+      {links.map((id) => <a href={`#${id}`}>{labels[id][locale]}</a>)}
+    </nav>
+    <details class="language-menu">
+      <summary>
+        <span class="visually-hidden">{labels.language[locale]}: </span>
+        <span lang={locales[locale].lang}>{locales[locale].label}</span>
+      </summary>
+      <ul>
+        {Object.entries(locales).map(([key, { lang, label, path }]) => (
+          <li><a href={path} lang={lang} hreflang={lang} aria-current={key === locale ? 'page' : undefined}>{label}</a></li>
+        ))}
+      </ul>
+    </details>
+  </div>
+  <nav class="project-bar" aria-label={labels.independent[locale]}>
+    <ul class="shell">
+      {projects.filter((project) => project.featured).map((project) => (
+        <li>
+          <a href={project.link?.href ?? `#${project.id}`} data-project-link={project.link ? undefined : project.id}>
+            {project.title[locale]}{project.link && <span class="external-icon" aria-hidden="true"></span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>

@@ -1,0 +1,107 @@
+---
+import { labels } from '../content/portfolio';
+import type { Locale } from '../locales';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const modes = ['pressure', 'wind'] as const;
+---
+<figure class="weather" aria-labelledby="weather-title" aria-describedby="weather-note">
+  <figcaption>
+    <span id="weather-title">{labels.chartTitle[locale]}</span>
+    <small id="weather-note">{labels.chartNote[locale]}</small>
+  </figcaption>
+  <fieldset>
+    <legend class="visually-hidden">{labels.chartTitle[locale]}</legend>
+    {modes.map((mode, index) => (
+      <label>
+        <input type="radio" name="weather-mode" value={mode} checked={index === 0} />
+        <span>{labels[mode][locale]}</span>
+      </label>
+    ))}
+  </fieldset>
+  <div class="plot" aria-hidden="true">
+    <div class="contours">
+      {Array.from({ length: 7 }, (_, ring) => <span style={`--ring: ${ring}`}></span>)}
+    </div>
+    <div class="vectors">
+      {Array.from({ length: 35 }, (_, point) => {
+        const x = point % 7 - 3;
+        const y = Math.floor(point / 7) - 2;
+        const angle = Math.atan2(y, x) * 180 / Math.PI + 115;
+        return <span style={`--angle: ${angle}deg; --strength: ${Math.min(.85, .3 + Math.hypot(x, y) * .14)}`}></span>;
+      })}
+    </div>
+  </div>
+</figure>
+
+<style>
+  .weather {
+    background: #102e34;
+    border: 1px solid #25444b;
+    border-radius: .55rem;
+    color: #f1f8ed;
+    display: grid;
+    margin: 0;
+    overflow: hidden;
+    padding: 1.1rem;
+  }
+
+  figcaption { display: grid; gap: .07rem; grid-row: 1; }
+  figcaption span { font-weight: 650; }
+  figcaption small { color: #b7ceca; }
+  fieldset { border: 0; display: flex; flex-wrap: wrap; gap: .4rem; grid-row: 3; margin: .85rem 0 0; padding: 0; }
+  fieldset label { cursor: pointer; position: relative; }
+  fieldset input { opacity: 0; position: absolute; }
+  fieldset span { display: block; border: 1px solid #597777; border-radius: .25rem; color: #e0eae5; font-size: .78rem; padding: .35rem .65rem; }
+  fieldset input:checked + span { background: #c7e4cb; border-color: #c7e4cb; color: #0e2f2e; }
+  fieldset input:focus-visible + span { outline: 2px solid white; outline-offset: 3px; }
+
+  .plot {
+    aspect-ratio: 1.45;
+    background-image: linear-gradient(#6fa19b22 1px, transparent 1px), linear-gradient(90deg, #6fa19b22 1px, transparent 1px);
+    background-size: 1.5rem 1.5rem;
+    border: 1px solid #57716d;
+    grid-row: 2;
+    margin-top: .95rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .contours, .vectors { inset: 0; position: absolute; }
+  .contours { transform: rotate(-19deg); }
+  .contours span {
+    aspect-ratio: 1.45;
+    border: 1px solid #a5d7b8;
+    border-radius: 45% 56% 50% 47% / 53% 41% 59% 46%;
+    inset-inline-start: calc(53% - var(--ring) * .65%);
+    opacity: calc(.9 - var(--ring) * .08);
+    position: absolute;
+    top: 49%;
+    transform: translate(-50%, -50%) rotate(calc(var(--ring) * 4deg));
+    width: calc(12% + var(--ring) * 15%);
+  }
+
+  .vectors { display: none; grid-template-columns: repeat(7, 1fr); place-items: center; padding: .65rem; }
+  .vectors span {
+    background: #d1eed9;
+    height: 1px;
+    opacity: var(--strength);
+    position: relative;
+    transform: rotate(var(--angle));
+    width: clamp(.65rem, 2vw, 1.3rem);
+  }
+  .vectors span::after {
+    border: solid #d1eed9;
+    border-width: 1px 1px 0 0;
+    content: '';
+    height: .32rem;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%) rotate(45deg);
+    width: .32rem;
+  }
+  .weather:has(input[value='wind']:checked) .contours { display: none; }
+  .weather:has(input[value='wind']:checked) .vectors { display: grid; }
+</style>

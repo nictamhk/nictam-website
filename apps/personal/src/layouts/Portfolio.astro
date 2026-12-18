@@ -1,22 +1,30 @@
 ---
-import PortfolioSection from '../components/PortfolioSection.astro';
-import { portfolio, sectionIds } from '../content/portfolio';
+import ProjectCollection from '../components/ProjectCollection.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import WeatherFigure from '../components/WeatherFigure.astro';
+import { education, experience, introduction, labels, profile, skills } from '../content/portfolio';
+import { projects } from '../content/projects';
 import { locales, type Locale } from '../locales';
 import '../styles/site.css';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
-const copy = portfolio[locale];
 const current = locales[locale];
 const absolute = (path: string) => new URL(path, Astro.site);
+const title = `${profile.name} | ${introduction.positioning[locale]}`;
+const description = `${introduction.lead[locale]} ${introduction.summary[locale]}`;
 ---
 <!doctype html>
 <html lang={current.lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{copy.title} | nictam.com</title>
-    <meta name="description" content={copy.description} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={absolute(current.path)} />
+    <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={absolute(current.path)} />
     {Object.values(locales).map(({ lang, path }) => (
@@ -25,37 +33,92 @@ const absolute = (path: string) => new URL(path, Astro.site);
     <link rel="alternate" hreflang="x-default" href={absolute('/')} />
   </head>
   <body>
-    <a class="skip" href="#main">{copy.skip}</a>
-    <header class="toolbar">
-      <div class="shell toolbar-inner">
-        <a class="wordmark" href={current.path}>nictam.com</a>
-        <a class="project" href="https://stopsalong.nictam.com">Stops Along <span aria-hidden="true">↗</span></a>
-        <label class="language-menu">
-          <span class="visually-hidden">{copy.language}</span>
-          <select aria-label={copy.language} onchange="location.href = this.value">
-            {Object.entries(locales).map(([key, { lang, label, path }]) => (
-              <option value={path} lang={lang} selected={locale === key}>{label}</option>
-            ))}
-          </select>
-        </label>
-      </div>
-    </header>
+    <a class="skip" href="#main">{labels.skip[locale]}</a>
+    <SiteHeader locale={locale} />
     <main class="shell" id="main" tabindex="-1">
-      <div class="intro">
-        <h1>{copy.title}</h1>
-        <p>{copy.introduction}</p>
-        {copy.cv && <a class="download" href={copy.cv.href} download>{copy.cv.label}</a>}
-      </div>
-      <div class="portfolio-grid">
-        <nav class="contents" aria-label={copy.contents}>
-          <ul>
-            {sectionIds.map((id) => <li><a href={`#${id}`}>{copy.sections[id].title}</a></li>)}
-          </ul>
-        </nav>
+      <div class="hero">
         <div>
-          {sectionIds.map((id) => <PortfolioSection id={id} {...copy.sections[id]} />)}
+          <p class="eyebrow location">{introduction.location[locale]}</p>
+          <h1>{profile.name}</h1>
+          <p class="positioning">{introduction.positioning[locale]}</p>
+          <p class="intro"><strong>{introduction.lead[locale]}</strong> {introduction.summary[locale]}</p>
+          <a class="primary-link" href="#projects">{labels.viewProjects[locale]} <span aria-hidden="true">↓</span></a>
+        </div>
+        <WeatherFigure locale={locale} />
+      </div>
+
+      <section class="section split" id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">{labels.about[locale]}</h2>
+        <div class="prose">
+          <p>{introduction.about[locale]}</p>
+          <p>{introduction.interests[locale]}</p>
+        </div>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">{labels.experience[locale]}</h2>
+        <div class="experience-grid">
+          <ol class="timeline">
+            {experience.map(({ title, field, description }) => (
+              <li>
+                <p class="eyebrow">{field[locale]}</p>
+                <h3>{title[locale]}</h3>
+                <p>{description[locale]}</p>
+              </li>
+            ))}
+          </ol>
+          <div class="credentials">
+            <section aria-labelledby="education-heading">
+              <h3 id="education-heading">{labels.education[locale]}</h3>
+              <ul>
+                {education.map(({ year, institution, qualification, description }) => (
+                  <li>
+                    <p class="eyebrow"><time datetime={year}>{year}</time> · {institution[locale]}</p>
+                    <h4>{qualification[locale]}</h4>
+                    <p>{description[locale]}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section aria-labelledby="expertise-heading">
+              <h3 id="expertise-heading">{labels.expertise[locale]}</h3>
+              <dl>
+                {skills.map(({ title, tools }) => (
+                  <div><dt>{title[locale]}</dt><dd>{typeof tools === 'string' ? tools : tools[locale]}</dd></div>
+                ))}
+              </dl>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <ProjectCollection locale={locale} />
+
+      <section class="section split" id="research" aria-labelledby="research-heading">
+        <h2 id="research-heading">{labels.researchHeading[locale]}</h2>
+        <div class="prose">
+          <p>{labels.researchNote[locale]}</p>
+          <ul class="research-links">
+            {projects.filter((project) => project.categories.includes('research')).map(({ id, title }) => (
+              <li><a href={`#${id}`} data-project-link={id}>{title[locale]}</a></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="contact" aria-labelledby="contact-heading">
+      <div class="shell split">
+        <h2 id="contact-heading">{labels.contact[locale]}</h2>
+        <div>
+          <p>{labels.contactNote[locale]}</p>
+          <ul>
+            <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+            <li><a href={profile.github}>GitHub<span class="external-icon" aria-hidden="true"></span></a></li>
+            {profile.cv && <li><a href={profile.cv.href} download>{labels.download[locale]}</a></li>}
+          </ul>
         </div>
       </div>
-    </main>
+    </footer>
   </body>
 </html>

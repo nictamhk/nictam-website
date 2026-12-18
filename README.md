@@ -20,7 +20,7 @@ npm run dev:personal -- --port 4321
 npm run dev:stopsalong -- --port 4322
 ```
 
-Set `ASTRO_TELEMETRY_DISABLED=1` in each terminal where you run Astro to disable build-tool telemetry. The personal site homepage `/` is English. Stops Along's homepage `/` is also English, with its translated home pages at `/fr/` and `/zh-hk/`. Both sites show a compact, accessible language dropdown in the top right. On Stops Along, it keeps the visitor on the same page when switching languages. The dropdown uses native form controls and works without JavaScript. Direct visits to localized URLs keep the selected language.
+Set `ASTRO_TELEMETRY_DISABLED=1` in each terminal where you run Astro to disable build-tool telemetry. The personal site homepage `/` is English. Stops Along's homepage `/` is also English, with its translated home pages at `/fr/` and `/zh-hk/`. Both sites offer language options in the top right. The personal site uses a dropdown of links. On Stops Along, the language switcher keeps the visitor on the same page. Direct visits to localized URLs keep the selected language.
 
 ## Production builds
 
@@ -35,7 +35,8 @@ Each app generates its own `dist/` with static HTML, assets, a sitemap and `robo
 
 ## Content
 
-- Edit the professional introduction, section entries and optional CV link in `apps/personal/src/content/portfolio.ts`. Add each approved PDF under `apps/personal/public/cv/` and set the corresponding locale's `cv` field with its download label and URL.
+- Edit the personal introduction, experience, education and expertise in `apps/personal/src/content/portfolio.ts`. To enable the CV download, add the approved PDF under `apps/personal/public/cv/` and set `profile.cv.href` to its public path.
+- Edit the portfolio collection and featured navigation in `apps/personal/src/content/projects.ts`. Update The Canadian Atlas's `link.href` there when its custom domain is live.
 - Edit application names, page titles, descriptions and body copy for each locale in `apps/stopsalong/src/content/site.ts`. The localized privacy and support pages are placeholders awaiting approved content.
 
 ## Branch management
