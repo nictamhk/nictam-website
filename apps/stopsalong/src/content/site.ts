@@ -36,6 +36,8 @@ type LocaleCopy = {
   announcements: FeatureCopy;
   mockup: string;
   onboardingPreview: string;
+  journalPreview: string;
+  homePreview: string;
   exampleRoute: string;
   nextStop: string;
   appStore: FeatureCopy & { action: string };
@@ -68,6 +70,8 @@ export const content: Record<Locale, LocaleCopy> = {
     },
     mockup: 'CarPlay and iPhone interface mockup',
     onboardingPreview: 'French welcome screen with the Stops Along icon against blue skies and green hills',
+    journalPreview: 'Trip Journal showing on-time performance, accumulated delay and recent trips',
+    homePreview: 'App home screen showing a map of nearby routes and shortcuts to plan a trip',
     exampleRoute: 'Example route',
     nextStop: 'Next stop',
     appStore: {
@@ -110,6 +114,8 @@ export const content: Record<Locale, LocaleCopy> = {
     },
     mockup: 'Maquette des interfaces CarPlay et iPhone',
     onboardingPreview: 'Écran d’accueil en français avec l’icône d’Arrêts en chemin sur fond de ciel bleu et de collines vertes',
+    journalPreview: 'Journal de bord indiquant la ponctualité, le retard cumulé et les trajets récents',
+    homePreview: 'Écran principal avec une carte des itinéraires à proximité et des raccourcis pour planifier un trajet',
     exampleRoute: 'Exemple d’itinéraire',
     nextStop: 'Prochain arrêt',
     appStore: {
@@ -152,6 +158,8 @@ export const content: Record<Locale, LocaleCopy> = {
     },
     mockup: 'CarPlay 與 iPhone 介面示意圖',
     onboardingPreview: '法文歡迎畫面，藍天與綠丘襯托站站行圖示',
+    journalPreview: '旅程日誌顯示準點表現、累積延誤及最近的旅程',
+    homePreview: '應用程式首頁顯示附近路線地圖及規劃行程的捷徑',
     exampleRoute: '示例路線',
     nextStop: '下一站',
     appStore: {

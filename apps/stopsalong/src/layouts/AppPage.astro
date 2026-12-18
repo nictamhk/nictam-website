@@ -1,6 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import icon from '../assets/app-icon.webp';
+import AppIcon from '../components/AppIcon.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import ProductHome from '../components/ProductHome.astro';
 import { content, supportEmail } from '../content/site';
@@ -31,7 +31,7 @@ const canonical = absolute(pagePath(locale, page));
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={absolute(icon.src)} />
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
     <link rel="canonical" href={canonical} />
     {localeKeys.map((key) => (
       <link rel="alternate" hreflang={locales[key].lang} href={absolute(pagePath(key, page))} />
@@ -43,7 +43,7 @@ const canonical = absolute(pagePath(locale, page));
     <header class="site-header">
       <div class="shell toolbar">
         <a class="brand" href={pagePath(locale, 'home')}>
-          <Image src={icon} width={37} height={37} alt="" loading="eager" />
+          <AppIcon size={37} loading="eager" />
           {copy.appName}
         </a>
         <nav class="toolbar-nav" aria-label={copy.navigation}>
@@ -65,7 +65,7 @@ const canonical = absolute(pagePath(locale, page));
     <footer class="site-footer">
       <div class="shell footer-inner">
         <a class="brand" href={pagePath(locale, 'home')}>
-          <Image src={icon} alt="" width={32} height={32} />{copy.appName}
+          <AppIcon size={32} />{copy.appName}
         </a>
         <div class="footer-links">
           <a href={pagePath(locale, 'support')}>{copy.support.title}</a>

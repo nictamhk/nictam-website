@@ -1,10 +1,10 @@
 ---
 import { Image } from 'astro:assets';
-import icon from '../assets/app-icon.webp';
 import carplay from '../assets/carplay.webp';
-import { onboardingScreen, screenshot } from '../content/screenshots';
+import { homePreview, journalPreview, onboardingScreen, screenshot } from '../content/screenshots';
 import { appStoreUrl, content, planners, views, tools } from '../content/site';
 import type { Locale } from '../routes';
+import AppIcon from './AppIcon.astro';
 import FeatureCard from './FeatureCard.astro';
 import PhoneFrame from './PhoneFrame.astro';
 
@@ -12,19 +12,31 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const copy = content[locale];
 const home = screenshot('home');
+const heroScreens = [
+  { ...(home ?? onboardingScreen), alt: home ? copy.appName : copy.onboardingPreview },
+  { ...journalPreview, alt: copy.journalPreview },
+  { ...homePreview, alt: copy.homePreview },
+];
 const stops = ['Main at Portage', 'Portage at Donald', 'Memorial at Portage'];
 ---
 <section class="hero" aria-labelledby="app-name">
   <div class="shell hero-grid">
     <div class="hero-copy">
-      <Image src={icon} alt="" width={96} height={96} loading="eager" class="hero-icon" />
+      <AppIcon size={108} loading="eager" class="hero-icon" />
       <h1 id="app-name">{copy.appName}</h1>
       <p class="tagline">{copy.tagline}</p>
       <p class="intro">{copy.description}</p>
       <a class="button hero-button" href="#features">{copy.features} <span aria-hidden="true">↓</span></a>
     </div>
     <figure class="route-stage">
-      <PhoneFrame {...(home ?? onboardingScreen)} alt={home ? copy.appName : copy.onboardingPreview} priority />
+      <div class="hero-phones">
+        {heroScreens.map((screen, index) => (
+          <div class="hero-phone">
+            <PhoneFrame {...screen} priority={index === 0}
+              sizes="(max-width: 550px) 30vw, (max-width: 900px) 170px, 205px" />
+          </div>
+        ))}
+      </div>
     </figure>
   </div>
 </section>
@@ -79,7 +91,7 @@ const stops = ['Main at Portage', 'Portage at Donald', 'Memorial at Portage'];
 
 <section class="shell section" aria-labelledby="download-heading">
   <div class="download-panel">
-    <Image src={icon} alt="" width={80} height={80} />
+    <AppIcon size={80} />
     <div>
       <h2 id="download-heading">{copy.appStore.title}</h2>
       {appStoreUrl ? <a class="button" href={appStoreUrl}>{copy.appStore.action}</a> : <p>{copy.appStore.body}</p>}

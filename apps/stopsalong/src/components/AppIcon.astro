@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import icon from '../assets/app-icon.webp';
+
+interface Props {
+  size: number;
+  class?: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const { size, class: className, loading } = Astro.props;
+---
+<Image src={icon} alt="" width={size} height={size} widths={[size, size * 2, size * 3]}
+  sizes={`${size}px`} format="png" loading={loading} class={className} />

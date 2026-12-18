@@ -7,27 +7,30 @@ interface Props {
   alt: string;
   cropTop: number;
   priority?: boolean;
+  sizes?: string;
 }
 
-const { image, alt, cropTop, priority = false } = Astro.props;
+const { image, alt, cropTop, priority = false, sizes = '(max-width: 360px) 74vw, 270px' } = Astro.props;
 const width = Math.min(600, image.width);
 const height = Math.round((image.height - cropTop) * width / image.width);
 ---
 <div class="phone-frame">
   <div class="phone-screen">
+    <div class="phone-status" aria-hidden="true"></div>
     <Image src={image} alt={alt} width={width} height={height} fit="cover" position="bottom"
-      widths={[Math.round(width / 2), width]} sizes="(max-width: 360px) 74vw, 270px"
+      widths={[Math.round(width / 2), width]} sizes={sizes}
       format="webp" priority={priority} />
   </div>
 </div>
 
 <style>
   .phone-frame {
+    container-type: inline-size;
     position: relative;
     width: min(100%, var(--phone-width, 15rem));
-    padding: .28rem;
+    padding: var(--phone-bezel, .28rem);
     border: 1px solid #708295;
-    border-radius: 1.45rem;
+    border-radius: var(--phone-corner, 1.45rem);
     background: linear-gradient(145deg, #354653, #101a24 40%, #283947);
     box-shadow: 0 .65rem 1.15rem #10284033, .16rem .2rem 0 #0e1926;
     transform: perspective(1100px) rotateY(var(--phone-yaw, -7deg)) rotate(var(--phone-tilt, -5deg));
@@ -54,10 +57,23 @@ const height = Math.round((image.height - cropTop) * width / image.width);
 
   .phone-screen {
     overflow: hidden;
-    padding-block-start: .42rem;
     border: 1px solid #0c1118;
-    border-radius: 1.16rem;
-    background: var(--screen-color, #f2f1f6);
+    border-radius: var(--screen-corner, 1.16rem);
+    background: #fff;
+  }
+
+  .phone-status {
+    display: grid;
+    place-items: center;
+    height: clamp(.8rem, 15cqi, 2.1rem);
+  }
+
+  .phone-status::before {
+    content: '';
+    width: 31%;
+    aspect-ratio: 4.6;
+    border-radius: 100vw;
+    background: #080c11;
   }
 
   .phone-screen img { width: 100%; }
