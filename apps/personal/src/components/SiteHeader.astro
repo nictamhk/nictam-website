@@ -37,3 +37,16 @@ const links = ['about', 'experience', 'projects', 'research', 'contact'] as cons
     </ul>
   </nav>
 </header>
+
+<script>
+  const header = document.querySelector('.site-header');
+
+  if (header) {
+    const updateScrollOffset = () => {
+      document.documentElement.style.setProperty('--header-height', `${header.getBoundingClientRect().height}px`);
+    };
+
+    updateScrollOffset();
+    new ResizeObserver(updateScrollOffset).observe(header);
+  }
+</script>
