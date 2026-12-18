@@ -55,16 +55,23 @@ const canonical = absolute(pagePath(locale, page));
       </div>
     </header>
     <main id="main" tabindex="-1">
-      {home ? <ProductHome locale={locale} /> : (
+      {home ? <ProductHome locale={locale} /> : support ? (
+        <>
+          <section class="hero" aria-labelledby="support-heading">
+            <div class="shell section">
+              <h1 id="support-heading">{heading}</h1>
+              <p class="intro">{description}</p>
+              <a class="button hero-button" href={`mailto:${supportEmail}`}>{supportEmail}</a>
+            </div>
+          </section>
+          <div class="shell section">
+            <SupportFaq locale={locale} />
+          </div>
+        </>
+      ) : (
         <article class="shell information">
           <h1>{heading}</h1>
           <p>{description}</p>
-          {support && (
-            <>
-              <a class="button" href={`mailto:${supportEmail}`}>{supportEmail}</a>
-              <SupportFaq locale={locale} />
-            </>
-          )}
         </article>
       )}
     </main>
