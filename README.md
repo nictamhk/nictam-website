@@ -1,4 +1,4 @@
-# nictam.com websites
+# nictam.com Website
 
 Two independently deployable Astro and TypeScript sites in one repository. Each app has its own npm manifest, lockfile, Astro configuration and Wrangler configuration. Cloudflare Workers Static Assets serves each app's static `dist/` output.
 
