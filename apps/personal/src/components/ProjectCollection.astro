@@ -17,7 +17,7 @@ const { locale } = Astro.props;
   </fieldset>
   <p class="visually-hidden" data-result data-label={labels.results[locale]} role="status"></p>
   <ul class="project-grid">
-    {projects.map(({ id, title, categories: tags, description, status, date, dateLabel, technologies, link }) => (
+    {projects.map(({ id, title, categories: tags, description, status, date, dateLabel, technologies, link, additionalLinks = [] }) => (
       <li class="project-card" id={id} data-categories={tags.join(' ')}>
         <p class="project-category">{tags.map((tag) => categories[tag][locale]).join(' / ')}</p>
         <h3>{title[locale]}</h3>
@@ -29,7 +29,15 @@ const { locale } = Astro.props;
         )}
         <p>{description[locale]}</p>
         {technologies && <ul class="tools">{technologies.map((tool) => <li>{tool}</li>)}</ul>}
-        {link && <a class="text-link" href={link.href}>{link.label[locale]}<span class="external-icon" aria-hidden="true"></span></a>}
+        {link && (
+          <div class="project-links">
+            {[link, ...additionalLinks].map(({ href, label, language }) => (
+              <a class="text-link" href={href} hreflang={language}>
+                {label[locale]}{language && ` (${language.toUpperCase()})`}<span class="external-icon" aria-hidden="true"></span>
+              </a>
+            ))}
+          </div>
+        )}
       </li>
     ))}
   </ul>

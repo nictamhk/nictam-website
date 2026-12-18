@@ -20,7 +20,6 @@ export const profile: Profile = {
 };
 
 export const introduction = {
-  location: text('Ottawa, Canada', 'Ottawa, Canada', '加拿大渥太華'),
   positioning: text('Data science · Geospatial analytics · Applied research', 'Science des données · Analyse géospatiale · Recherche appliquée', '資料科學 · 地理空間分析 · 應用研究'),
   lead: text(
     'I work at the intersection of data science, statistics and geography.',
@@ -46,7 +45,7 @@ export const introduction = {
 
 export const experience = [
   {
-    field: text('Public sector statistics · Ottawa', 'Statistique du secteur public · Ottawa', '公共部門統計 · 渥太華'),
+    field: text('Public sector statistics', 'Statistique du secteur public', '公共部門統計'),
     title: text('Statistical data science', 'Science des données statistiques', '統計資料科學'),
     description: text(
       'Developed tools for statistical processing, workflow monitoring and operational reporting. Applied natural language processing and statistical modelling to survey and administrative data.',
@@ -55,7 +54,7 @@ export const experience = [
     ),
   },
   {
-    field: text('Applied AI research · Hong Kong', 'Recherche en IA appliquée · Hong Kong', '應用人工智能研究 · 香港'),
+    field: text('Applied AI research', 'Recherche en IA appliquée', '應用人工智能研究'),
     title: text('Industrial predictive maintenance', 'Maintenance prédictive industrielle', '工業預測性維護'),
     description: text(
       'Worked on industrial anomaly detection and equipment failure prediction with TensorFlow, and investigated logistics bottlenecks through process mining.',
@@ -64,7 +63,7 @@ export const experience = [
     ),
   },
   {
-    field: text('Public sector statistics · Ottawa', 'Statistique du secteur public · Ottawa', '公共部門統計 · 渥太華'),
+    field: text('Public sector statistics', 'Statistique du secteur public', '公共部門統計'),
     title: text('Price data research and automation', 'Recherche et automatisation des données sur les prix', '價格資料研究與自動化'),
     description: text(
       'Supported the preparation and automated classification of online clothing price observations using support vector machines.',
@@ -121,8 +120,4 @@ export const labels = {
     'Je m’intéresse à la météo locale et à la variabilité du climat, aux réseaux de transport, à l’harmonisation géographique et à l’évolution des villes.',
     '我的研究興趣包括本地天氣及氣候變異、交通網絡、地理區劃調和與城市變遷分析。',
   ),
-  chartTitle: text('Reading the atmosphere', 'Lire l’atmosphère', '觀察大氣'),
-  chartNote: text('Illustrative weather patterns', 'Schémas météorologiques illustratifs', '氣象形態示意'),
-  pressure: text('Pressure', 'Pression', '氣壓'),
-  wind: text('Wind', 'Vent', '風向'),
 };

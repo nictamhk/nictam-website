@@ -1,7 +1,6 @@
 ---
 import ProjectCollection from '../components/ProjectCollection.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import WeatherFigure from '../components/WeatherFigure.astro';
 import { education, experience, introduction, labels, profile, skills } from '../content/portfolio';
 import { projects } from '../content/projects';
 import { locales, type Locale } from '../locales';
@@ -38,13 +37,11 @@ const description = `${introduction.lead[locale]} ${introduction.summary[locale]
     <main class="shell" id="main" tabindex="-1">
       <div class="hero">
         <div>
-          <p class="eyebrow location">{introduction.location[locale]}</p>
           <h1>{profile.name}</h1>
           <p class="positioning">{introduction.positioning[locale]}</p>
           <p class="intro"><strong>{introduction.lead[locale]}</strong> {introduction.summary[locale]}</p>
           <a class="primary-link" href="#projects">{labels.viewProjects[locale]} <span aria-hidden="true">↓</span></a>
         </div>
-        <WeatherFigure locale={locale} />
       </div>
 
       <section class="section split" id="about" aria-labelledby="about-heading">

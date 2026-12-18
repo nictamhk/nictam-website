@@ -19,7 +19,8 @@ interface Project {
   date?: string;
   dateLabel?: Localized;
   status?: Localized;
-  link?: { href: string; label: Localized };
+  link?: { href: string; label: Localized; language?: string };
+  additionalLinks?: { href: string; label: Localized; language: string }[];
   featured?: boolean;
 }
 
@@ -87,7 +88,10 @@ export const projects: Project[] = [
       '獨立刊物，透過實地觀察、地圖及研究，探索加拿大地理、交通網絡與建成環境。',
     ),
     categories: ['writing', 'geospatial'],
-    link: { href: 'https://roadgaau.substack.com', label: text('Read on Substack', 'Lire sur Substack', '在 Substack 閱讀') },
+    link: { href: 'https://roadgaau.substack.com', label: text('Read on Substack', 'Lire sur Substack', '在 Substack 閱讀'), language: 'zh' },
+    additionalLinks: [
+      { href: 'https://canadianroadgeek.substack.com', label: text('Read on Substack', 'Lire sur Substack', '在 Substack 閱讀'), language: 'en' },
+    ],
     featured: true,
   },
   {

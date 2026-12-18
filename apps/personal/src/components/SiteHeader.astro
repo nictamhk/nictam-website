@@ -29,8 +29,8 @@ const links = ['about', 'experience', 'projects', 'research', 'contact'] as cons
     <ul class="shell">
       {projects.filter((project) => project.featured).map((project) => (
         <li>
-          <a href={project.link?.href ?? `#${project.id}`} data-project-link={project.link ? undefined : project.id}>
-            {project.title[locale]}{project.link && <span class="external-icon" aria-hidden="true"></span>}
+          <a hreflang={project.link?.language} href={project.link?.href ?? `#${project.id}`} data-project-link={project.link ? undefined : project.id}>
+            {project.title[locale]}{project.link?.language && ` (${project.link.language.toUpperCase()})`}{project.link && <span class="external-icon" aria-hidden="true"></span>}
           </a>
         </li>
       ))}
