@@ -37,7 +37,7 @@ Each app generates its own `dist/` with static HTML, assets, a sitemap and `robo
 
 - Edit the personal introduction, experience, education and expertise in `apps/personal/src/content/portfolio.ts`. To enable the CV download, add the approved PDF under `apps/personal/public/cv/` and set `profile.cv.href` to its public path.
 - Edit the portfolio collection and featured navigation in `apps/personal/src/content/projects.ts`. Update The Canadian Atlas's `link.href` there when its custom domain is live.
-- Edit localized product copy and set the App Store URL in `apps/stopsalong/src/content/site.ts`. The download button appears when an App Store product URL is configured. Add approved privacy policy copy before publishing a policy.
+- Edit localized product copy and set the App Store URL in `apps/stopsalong/src/content/site.ts`. The download button appears when an App Store product URL is configured. Localized privacy policy text is in `apps/stopsalong/src/content/privacy-policy.ts`; the effective date is set there and the support contact is configured in `site.ts`.
 - Add Stops Along screenshots to `apps/stopsalong/src/assets/screenshots/` as PNG, JPEG or WebP files using the base names `home`, `automatic`, `manual`, `driver`, `passenger`, `library`, `road-trip` and `journal`.
 
 ## Branch management

@@ -1,0 +1,31 @@
+---
+import { privacyPolicy, effectiveDate } from '../content/privacy-policy';
+import { supportEmail } from '../content/site';
+import type { Locale } from '../routes';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const policy = privacyPolicy[locale];
+const dateLabel = locale === 'fr' ? 'Date d’entrée en vigueur' : locale === 'zh-hant' ? '生效日期' : 'Effective date';
+const contactLabel = locale === 'fr' ? 'Contact' : locale === 'zh-hant' ? '聯絡方式' : 'Contact';
+const contactText = locale === 'fr'
+  ? 'Pour toute question relative à la confidentialité, écrivez-nous à'
+  : locale === 'zh-hant' ? '如有私隱相關問題，請電郵至' : 'For privacy questions, contact us at';
+---
+<article class="shell information privacy-policy" aria-labelledby="privacy-title">
+  <h1 id="privacy-title">{locale === 'en' ? 'Privacy policy' : locale === 'fr' ? 'Politique de confidentialité' : '私隱政策'}</h1>
+  <p class="policy-date"><strong>{dateLabel}:</strong> <time datetime={effectiveDate}>{effectiveDate}</time></p>
+  <p class="policy-precedence">{policy.precedence}</p>
+  <div class="policy-contact">
+    <h2>{contactLabel}</h2>
+    <p>{contactText} <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p>
+  </div>
+  <div class="policy-sections">
+    {policy.sections.map((section) => (
+      <section aria-labelledby={`policy-${section.title.toLowerCase().replaceAll(/[^\p{L}\p{N}]+/gu, '-')}`}>
+        <h2 id={`policy-${section.title.toLowerCase().replaceAll(/[^\p{L}\p{N}]+/gu, '-')}`}>{section.title}</h2>
+        <p>{section.body}</p>
+      </section>
+    ))}
+  </div>
+</article>

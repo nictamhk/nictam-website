@@ -226,6 +226,17 @@ img { display: block; max-width: 100%; height: auto; }
 .download-panel h2 { font-size: clamp(1.5rem, 3vw, 2.4rem); }
 .download-panel .button, .information .button { margin-block-start: .9rem; }
 .information { min-height: 55vh; padding-block: clamp(3rem, 10vw, 7rem); }
+.privacy-policy { max-width: 58rem; }
+.privacy-policy h1 { margin-block-end: 1.25rem; }
+.privacy-policy h2 { margin-block: 1.8rem .35rem; font-size: clamp(1.2rem, 2.3vw, 1.55rem); font-weight: 500; }
+.privacy-policy p { max-width: 76ch; line-height: 1.75; }
+.privacy-policy .policy-date { color: var(--ink); }
+.privacy-policy .policy-precedence { margin-block: 1rem 2rem; padding: 1rem 1.2rem; border-inline-start: .2rem solid var(--sky); background: var(--light); }
+.privacy-policy .policy-contact { margin-block: 1.8rem 2.5rem; }
+.privacy-policy .policy-contact h2 { margin-block-start: 0; }
+.policy-sections { display: grid; gap: .3rem; }
+.policy-sections h2 { margin-block-start: 1.4rem; }
+.policy-sections p { margin-block-start: .25rem; color: var(--muted); }
 .site-footer { border-top: 1px solid var(--line); background: var(--light); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.5rem; padding-block: 1.6rem; }
 .footer-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }

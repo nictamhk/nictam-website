@@ -4,6 +4,7 @@ import AppIcon from '../components/AppIcon.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import ProductHome from '../components/ProductHome.astro';
 import SupportFaq from '../components/SupportFaq.astro';
+import PrivacyPolicy from '../components/PrivacyPolicy.astro';
 import { content, supportEmail } from '../content/site';
 import { locales, localeKeys, pagePath, type Locale, type Page } from '../routes';
 import '../styles/site.css';
@@ -13,6 +14,7 @@ const { locale, page } = Astro.props;
 const copy = content[locale];
 const home = page === 'home';
 const support = page === 'support';
+const privacy = page === 'privacy';
 const heading = home ? copy.appName : copy[page].title;
 const description = home ? copy.description : copy[page].body;
 const title = home ? `${copy.appName} | ${copy.tagline}` : `${heading} | ${copy.appName}`;
@@ -26,10 +28,10 @@ const canonical = absolute(pagePath(locale, page));
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#203f77" />
     <title>{title}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={privacy ? copy.privacy.body : description} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={privacy ? copy.privacy.body : description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={absolute(icon.src)} />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
@@ -68,6 +70,8 @@ const canonical = absolute(pagePath(locale, page));
             <SupportFaq locale={locale} />
           </div>
         </>
+      ) : privacy ? (
+        <PrivacyPolicy locale={locale} />
       ) : (
         <article class="shell information">
           <h1>{heading}</h1>

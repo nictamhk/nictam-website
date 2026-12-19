@@ -59,7 +59,7 @@ export const content: Record<Locale, LocaleCopy> = {
     },
     privacy: {
       title: 'Privacy policy',
-      body: 'The privacy policy will be published here.',
+      body: 'Privacy information for Stops Along.',
     },
     planner: 'Build routes your way',
     views: 'Two ways to follow the trip',
@@ -103,7 +103,7 @@ export const content: Record<Locale, LocaleCopy> = {
     },
     privacy: {
       title: 'Politique de confidentialité',
-      body: 'La politique de confidentialité sera publiée ici.',
+      body: 'Informations sur la confidentialité de l’application Arrêts en chemin.',
     },
     planner: 'Composez vos itinéraires',
     views: 'Deux façons de suivre le trajet',
@@ -147,7 +147,7 @@ export const content: Record<Locale, LocaleCopy> = {
     },
     privacy: {
       title: '私隱政策',
-      body: '私隱政策將於此處公布。',
+      body: '站站行應用程式的私隱資料。',
     },
     planner: '按自己的方式規劃路線',
     views: '兩種方式掌握行程',
